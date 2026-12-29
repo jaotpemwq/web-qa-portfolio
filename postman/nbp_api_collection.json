@@ -1,0 +1,79 @@
+{
+  "info": {
+    "name": "NBP Exchange Rates API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET EUR last 5 rates (200 OK)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Response time is under 5s', function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(5000);",
+              "});",
+              "pm.test('Payload contains 5 EUR rates', function () {",
+              "    const data = pm.response.json();",
+              "    pm.expect(data.code).to.eql('EUR');",
+              "    pm.expect(data.rates).to.have.lengthOf(5);",
+              "    pm.expect(data.rates[0]).to.have.all.keys('no', 'effectiveDate', 'mid');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://api.nbp.pl/api/exchangerates/rates/a/eur/last/5/",
+          "protocol": "https",
+          "host": ["api", "nbp", "pl"],
+          "path": ["api", "exchangerates", "rates", "a", "eur", "last", "5", ""]
+        }
+      }
+    },
+    {
+      "name": "GET Unknown currency (404 Not Found)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 404', function () {",
+              "    pm.response.to.have.status(404);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://api.nbp.pl/api/exchangerates/rates/a/zzz/last/5/",
+          "protocol": "https",
+          "host": ["api", "nbp", "pl"],
+          "path": ["api", "exchangerates", "rates", "a", "zzz", "last", "5", ""]
+        }
+      }
+    }
+  ]
+}
